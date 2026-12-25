@@ -395,7 +395,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       { url: "/servicos", priority: "0.9", changefreq: "weekly" },
       { url: "/portfolio", priority: "0.8", changefreq: "weekly" },
       { url: "/loja", priority: "0.8", changefreq: "daily" },
-      { url: "/loja-papel-parede", priority: "0.8", changefreq: "daily" },
+      { url: "/loja/papel-parede", priority: "0.8", changefreq: "daily" },
+      { url: "/loja/quadros-canvas", priority: "0.8", changefreq: "weekly" },
       { url: "/contactos", priority: "0.7", changefreq: "monthly" },
       { url: "/sobre", priority: "0.6", changefreq: "monthly" },
       { url: "/noticias", priority: "0.7", changefreq: "weekly" },
@@ -433,7 +434,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       .map(
         page => `  <url>
     <loc>${baseUrl}${page.url}</loc>
-    <lastmod>${new Date().toISOString().split("T")[0]}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
   </url>`
@@ -462,6 +462,9 @@ ${staticEntries}${noticiaEntries ? "\n" + noticiaEntries : ""}
 
   app.get("/robots.txt", (req, res) => {
     const robots = `User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 Sitemap: https://www.domrealce.com/sitemap.xml`;

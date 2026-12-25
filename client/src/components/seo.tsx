@@ -1,14 +1,15 @@
 import { useEffect } from 'react';
 import { useLocation } from 'wouter';
 
-import { pageSEOData, DEFAULT_SOCIAL_IMAGE, type SEOProps } from '@shared/page-seo';
+import { pageSEOData, DEFAULT_SOCIAL_IMAGE, isNonIndexableRoute, type SEOProps } from '@shared/page-seo';
 
 export default function SEO({ title, description, image, type = 'website', keywords = [], noIndex = false }: SEOProps) {
   const [location] = useLocation();
 
   useEffect(() => {
     // Get page-specific SEO data or use provided props
-    const pageData = pageSEOData[location] || {};
+    const route = location.replace(/\/+$/, "") || "/";
+    const pageData = pageSEOData[route] || {};
     const finalTitle = title || pageData.title || 'DOMREALCE | Impressão Digital e Comunicação Visual';
     const finalDescription = description || pageData.description || 'Impressão digital e comunicação visual. Produção em Paredes e fornecimento de produtos para Portugal.';
     const finalKeywords = [...(pageData.keywords || []), ...keywords];
@@ -27,16 +28,16 @@ export default function SEO({ title, description, image, type = 'website', keywo
     }
 
     // Update robots
-    updateMetaTag('robots', noIndex ? 'noindex, nofollow' : 'index, follow');
+    updateMetaTag('robots', (noIndex || pageData.noIndex || isNonIndexableRoute(route)) ? 'noindex, nofollow' : 'index, follow');
 
     // Update canonical URL
-    updateLinkTag('canonical', `https://www.domrealce.com${location}`);
+    updateLinkTag('canonical', `https://www.domrealce.com${route}`);
 
     // Update Open Graph tags
     updateMetaProperty('og:title', finalTitle);
     updateMetaProperty('og:description', finalDescription);
     updateMetaProperty('og:type', finalType);
-    updateMetaProperty('og:url', `https://www.domrealce.com${location}`);
+    updateMetaProperty('og:url', `https://www.domrealce.com${route}`);
     updateMetaProperty('og:image', finalImage);
 
     // Update Twitter Card tags

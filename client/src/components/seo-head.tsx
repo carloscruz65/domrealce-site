@@ -18,7 +18,7 @@ export function SEOHead({
   useEffect(() => {
     // Update page title
     if (title) {
-      document.title = `${title} | DOMREALCE`;
+      document.title = title.endsWith("| DOMREALCE") ? title : `${title} | DOMREALCE`;
     }
 
     // Update meta description
@@ -51,7 +51,7 @@ export function SEOHead({
         canonicalLink.setAttribute('rel', 'canonical');
         document.head.appendChild(canonicalLink);
       }
-      canonicalLink.setAttribute('href', canonicalUrl);
+      canonicalLink.setAttribute('href', new URL(canonicalUrl, 'https://www.domrealce.com').href);
     }
 
     // Update Open Graph tags
@@ -82,7 +82,7 @@ export function SEOHead({
         ogUrl.setAttribute('property', 'og:url');
         document.head.appendChild(ogUrl);
       }
-      ogUrl.setAttribute('content', canonicalUrl);
+      ogUrl.setAttribute('content', new URL(canonicalUrl, 'https://www.domrealce.com').href);
     }
 
   }, [title, description, keywords, canonicalUrl, ogImage]);
