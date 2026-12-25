@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { homeHero } from "../../../shared/home-hero";
+import { pageSEOData } from "../../../shared/page-seo";
 
 const LazyNewsSection = lazy(() => import("@/components/news-section"));
 const LazyClientLogos = lazy(() => import("@/components/ClientLogos"));
@@ -226,8 +227,8 @@ export default function HomeV2() {
   return (
     <div className="min-h-screen bg-[#050505] text-white overflow-x-hidden w-full">
       <SEOHead
-        title="Decoração de Viaturas e Comunicação Visual | DOMREALCE"
-        description="Decoração de viaturas, montras, impressão digital e papel de parede personalizado. Materiais premium e aplicação própria. Peça orçamento sem compromisso."
+        title={pageSEOData["/"].title}
+        description={pageSEOData["/"].description}
         keywords="decoração viaturas, rotulagem, vinil, wrapping, montras, impressão digital, papel de parede, Paredes, Porto"
         canonicalUrl="https://www.domrealce.com/"
       />

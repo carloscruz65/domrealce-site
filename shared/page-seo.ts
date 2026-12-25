@@ -13,8 +13,8 @@ interface PageSEOData {
 
 export const pageSEOData: PageSEOData = {
   '/': {
-    title: 'DOMREALCE | Impressão Digital e Comunicação Visual em Portugal',
-    description: 'Impressão digital e comunicação visual para empresas e particulares. Vinil, etiquetas, PVC, lonas, roll-ups, canvas e papel de parede, com fornecimento para Portugal.',
+    title: 'Impressão Digital e Comunicação Visual | DOMREALCE',
+    description: 'Produção em Paredes de etiquetas, vinil, lonas, PVC, canvas e papel de parede. Envio para Portugal e decoração de viaturas no Norte.',
     keywords: ['comunicação visual', 'impressão digital', 'vinil', 'etiquetas', 'PVC', 'lonas', 'roll-ups', 'canvas', 'papel de parede', 'Portugal', 'DOMREALCE'],
     image: 'https://www.domrealce.com/images/domrealce-impressao-comunicacao-social-20261017.jpg',
     type: 'website'
@@ -34,19 +34,19 @@ export const pageSEOData: PageSEOData = {
   },
   '/servico-impressao-digital': {
     title: 'Impressão Digital em Grande Formato | DOMREALCE',
-    description: 'Impressão digital em grande formato para vinil, lonas, PVC, roll-ups, canvas, papel de parede e outros suportes de comunicação visual.',
+    description: 'Impressão digital em grande formato: vinil, lonas, PVC, roll-ups e canvas. Calcule o preço online, com produção em Paredes e envio nacional.',
     keywords: ['impressão digital', 'grande formato', 'lonas', 'PVC', 'roll-ups', 'vinil'],
     type: 'website'
   },
   '/servico-papel-parede': {
     title: 'Papel de Parede Personalizado | DOMREALCE',
-    description: 'Papel de parede personalizado por medida, com imagens ou texturas à escolha. Produção DOMREALCE e fornecimento para Portugal.',
+    description: 'Papel de parede personalizado à medida, com imagens ou texturas à escolha. Calcule o preço online. Produção em Paredes e envio para Portugal.',
     keywords: ['papel de parede', 'papel de parede personalizado', 'texturas', 'decoração interior'],
     type: 'website'
   },
   '/servico-decoracao-viaturas': {
-    title: 'Decoração de Viaturas e Frotas | DOMREALCE',
-    description: 'Decoração publicitária de viaturas e frotas com vinil, desde a preparação gráfica à produção e aplicação na zona de atuação DOMREALCE.',
+    title: 'Decoração de Viaturas e Frotas no Porto | DOMREALCE',
+    description: 'Decoração de carrinhas, camiões e frotas em vinil. Design, impressão e aplicação profissional a partir de Paredes, no Norte de Portugal.',
     keywords: ['decoração viaturas', 'publicidade móvel', 'frotas', 'vinil automóvel'],
     type: 'website'
   },
@@ -94,7 +94,7 @@ export const pageSEOData: PageSEOData = {
   },
   '/servico-autocolantes': {
     title: 'Etiquetas e Autocolantes Personalizados | DOMREALCE',
-    description: 'Etiquetas e autocolantes personalizados em vinil, produzidos por medida e quantidade, com diferentes opções de corte e acabamento.',
+    description: 'Etiquetas e autocolantes em vinil à medida, com corte personalizado. Calcule o preço online e receba a encomenda em Portugal.',
     keywords: ['etiquetas', 'autocolantes personalizados', 'vinil adesivo', 'corte de contorno', 'personalização'],
     type: 'website'
   },
@@ -165,3 +165,14 @@ export const SITE_CANONICAL_ORIGIN = 'https://www.domrealce.com';
 // Existing public institutional photo, verified to return image/webp.
 export const DEFAULT_SOCIAL_IMAGE = `${SITE_CANONICAL_ORIGIN}/images/fachada-domrealce.webp`;
 
+
+// Rotas de gestão, checkout, confirmação e demonstração não são páginas de pesquisa.
+const nonIndexableRoutes = new Set([
+  "/home-antiga", "/checkout", "/pedido-confirmado", "/instrucoes-pagamento",
+  "/teste-cores", "/carrinho", "/editor", "/admin", "/exportar-site",
+  "/demo-interativo", "/visual-editor-demo", "/obrigado", "/obrigado-orcamento", "/pagamento-erro",
+]);
+
+export function isNonIndexableRoute(pathname: string): boolean {
+  return nonIndexableRoutes.has((pathname.replace(/\/+$/, "") || "/").toLowerCase());
+}
