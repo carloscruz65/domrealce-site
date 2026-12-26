@@ -1,5 +1,6 @@
 import { isFrontendRoute } from "../shared/frontend-routes";
 import { homeHero } from "../shared/home-hero";
+import { appProducts, productImage } from "../shared/app-products";
 import { pageSEOData, DEFAULT_SOCIAL_IMAGE, SITE_CANONICAL_ORIGIN, isNonIndexableRoute } from "../shared/page-seo";
 
 function escapeHtml(value: string): string {
@@ -64,10 +65,13 @@ export function frontendHtml(template: string, pathname: string) {
       <div class="text-center md:text-left">
       <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 leading-tight">${escapeHtml(homeHero.title)} <span class="text-brand-yellow">${escapeHtml(homeHero.highlight)}</span>,<br class="hidden sm:block" /> ${escapeHtml(homeHero.ending)}</h1>
       <p class="text-base sm:text-lg text-gray-300 mb-5">${escapeHtml(homeHero.description)}</p>
-      <a class="text-brand-yellow underline" href="/contactos#formulario">Pedir orçamento grátis</a>
-      <a class="text-brand-yellow underline ml-4" href="/servicos">Ver serviços</a></div>
-      <img src="${escapeHtml(homeHero.image)}" alt="Decoração de viatura DOMREALCE" class="w-full aspect-[4/3] object-cover rounded-2xl" fetchpriority="high" />
+      <a class="text-brand-yellow underline" href="https://calcular.domrealce.com/">Calcular preço online</a>
+      <a class="text-brand-yellow underline ml-4" href="#produtos-online">Ver produtos</a></div>
+      <img src="${escapeHtml(homeHero.image)}" alt="Etiquetas personalizadas para produtos e embalagens" class="w-full aspect-[4/3] object-cover rounded-2xl" fetchpriority="high" />
       </div></div></section>
+      <section id="produtos-online" class="container mx-auto px-4 py-8" aria-label="Produtos online">
+      <h2 class="text-3xl font-bold mb-4">O que pretende encomendar?</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">${appProducts.map(product => `<article class="rounded-xl border border-white/10 overflow-hidden"><img src="${escapeHtml(productImage(product.id))}" alt="${escapeHtml(product.name)}" class="w-full aspect-[16/9] object-cover" loading="lazy"><div class="p-3"><h3 class="font-bold">${escapeHtml(product.name)}</h3><p>${escapeHtml(product.description)}</p><a class="text-brand-yellow underline" href="https://calcular.domrealce.com${escapeHtml(product.path)}">Calcular preço</a> · <a class="underline" href="${escapeHtml(product.service)}">Conhecer o serviço</a></div></article>`).join("")}</div></section>
       <nav class="container mx-auto px-4 py-6" aria-label="Serviços">
         <a class="text-brand-yellow underline mr-4" href="/servico-decoracao-viaturas">Decoração de viaturas</a>
         <a class="text-brand-yellow underline mr-4" href="/servico-espacos-comerciais">Espaços comerciais e montras</a>

@@ -14,7 +14,7 @@ interface PageSEOData {
 export const pageSEOData: PageSEOData = {
   '/': {
     title: 'Impressão Digital e Comunicação Visual | DOMREALCE',
-    description: 'Produção em Paredes de etiquetas, vinil, lonas, PVC, canvas e papel de parede. Envio para Portugal e decoração de viaturas no Norte.',
+    description: 'Calcule online etiquetas, vinil, lonas, PVC, canvas e papel de parede. Produção própria em Paredes, envio nacional e decoração de viaturas no Norte.',
     keywords: ['comunicação visual', 'impressão digital', 'vinil', 'etiquetas', 'PVC', 'lonas', 'roll-ups', 'canvas', 'papel de parede', 'Portugal', 'DOMREALCE'],
     image: 'https://www.domrealce.com/images/domrealce-impressao-comunicacao-social-20261017.jpg',
     type: 'website'

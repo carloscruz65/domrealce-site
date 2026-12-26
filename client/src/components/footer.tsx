@@ -1,9 +1,10 @@
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Calculator, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import logoDomrealce from "@/assets/domrealce-logo.png";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
 import { trackWhatsAppConversion } from "@/utils/trackWhatsApp";
+import { buildCalculatorUrl } from "@/utils/calculatorAttribution";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -24,6 +25,11 @@ export default function Footer() {
             width={200}
             height={64}
           />
+        </div>
+
+        <div className="mb-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-brand-yellow/25 bg-brand-yellow/5 p-5 text-center sm:flex-row sm:text-left">
+          <div><h3 className="text-lg font-bold text-white">Já sabe o que pretende?</h3><p className="mt-1 text-sm text-gray-400">Configure o produto, veja o preço e envie o pedido na APP.</p></div>
+          <a href={buildCalculatorUrl()} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-yellow px-5 py-3 font-bold text-black hover:bg-brand-yellow/90"><Calculator className="h-5 w-5"/> Calcular preço online <ArrowRight className="h-4 w-4"/></a>
         </div>
 
         {/* Middle – Informação principal (4 colunas) */}
@@ -127,7 +133,7 @@ export default function Footer() {
                 href="/loja"
                 className="text-white/70 hover:text-brand-yellow transition-colors"
               >
-                Loja Online
+                Catálogos de decoração
               </Link>
               <Link
                 href="/servico-papel-parede"
