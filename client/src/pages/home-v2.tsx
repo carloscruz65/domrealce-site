@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { trackWhatsAppConversion } from "@/utils/trackWhatsApp";
 import Navigation from "@/components/navigation";
+import CalculatorPromo from "@/components/calculator-promo";
 import Footer from "@/components/footer";
 import { SEOHead } from "@/components/seo-head";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ import {
   CheckCircle,
   Clock,
   MapPin,
+  Calculator,
 } from "lucide-react";
 import { Link } from "wouter";
 import { homeHero } from "../../../shared/home-hero";
@@ -284,6 +286,10 @@ export default function HomeV2() {
                 </a>
               </div>
 
+              <a href="#calculadora-online" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-yellow hover:underline underline-offset-4">
+                <Calculator className="h-4 w-4 shrink-0" /> Quer calcular impressão à medida? Veja como funciona <ArrowRight className="h-4 w-4 shrink-0" />
+              </a>
+
               {/* IMAGEM MOBILE (com overlay menor) */}
               <div className="order-3 md:hidden mb-6">
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-brand-yellow/10">
@@ -355,6 +361,8 @@ export default function HomeV2() {
           </div>
         </div>
       </section>
+
+      <CalculatorPromo />
 
       {/* Quick services */}
       <section className="py-8 bg-[#0a0a0a] border-y border-white/5">

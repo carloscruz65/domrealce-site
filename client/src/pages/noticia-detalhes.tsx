@@ -3,6 +3,7 @@ import { useRoute, useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import Navigation from "@/components/navigation";
+import { buildCalculatorUrl } from "@/utils/calculatorAttribution";
 import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import {
   Calendar,
+  Calculator,
   Clock,
   ChevronLeft,
   ChevronRight,
@@ -701,12 +703,16 @@ export default function NoticiaDetalhes() {
             <p className="text-gray-300 mb-4">
               Envie fotos, medidas aproximadas e prazos. Respondemos com proposta técnica e próximos passos.
             </p>
-            <Button
-              className="bg-brand-yellow hover:bg-brand-yellow/90 text-black font-semibold"
-              onClick={() => setLocation("/contactos#formulario")}
-            >
-              Falar connosco
-            </Button>
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button
+                className="bg-brand-yellow hover:bg-brand-yellow/90 text-black font-semibold"
+                onClick={() => setLocation("/contactos#formulario")}
+              >
+                Falar connosco
+              </Button>
+              <a href={buildCalculatorUrl()} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-brand-yellow px-4 py-2 text-sm font-semibold text-brand-yellow hover:bg-brand-yellow/10"><Calculator className="h-4 w-4" /> Calcular preço online</a>
+            </div>
+            <p className="mt-3 text-xs text-gray-400">Calcule online etiquetas, vinil, lonas, PVC, telas em canvas e papel de parede. Para decoração de viaturas e projetos especiais, fale connosco.</p>
           </div>
 
           {/* Contacto direto */}

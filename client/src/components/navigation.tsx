@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
-import { Menu, X, ShoppingCart } from "lucide-react";
+import { Menu, X, ShoppingCart, Calculator } from "lucide-react";
+import { buildCalculatorUrl } from "@/utils/calculatorAttribution";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "wouter";
 import logoDomrealce from "@/assets/domrealce-logo.png";
@@ -143,20 +144,20 @@ export default function Navigation() {
         }`}
       >
         <nav className="container mx-auto px-4 py-3">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between gap-2 sm:gap-4">
             {/* LOGO */}
             <Link href="/" className="flex items-center space-x-3">
               <img
                 src={logoDomrealce}
                 alt="DOMREALCE Logo"
-                className="h-14 w-auto"
+                className="h-12 w-auto sm:h-14"
                 width={180}
                 height={56}
               />
             </Link>
 
             {/* DESKTOP MENU */}
-            <div className="hidden md:flex items-center gap-2 px-3 py-2 rounded-full bg-black/40 border border-white/5 backdrop-blur">
+            <div className="hidden xl:flex items-center gap-2 px-3 py-2 rounded-full bg-black/40 border border-white/5 backdrop-blur">
               <Link
                 href="/"
                 className={`${baseLinkClasses} ${
@@ -332,6 +333,10 @@ export default function Navigation() {
                 Contactos
               </Link>
 
+              <a href={buildCalculatorUrl()} className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-yellow px-3 py-2 text-sm font-bold text-black hover:bg-brand-yellow/90">
+                <Calculator className="h-4 w-4" /> Calcular preço
+              </a>
+
               {/* Cart Button – com badge */}
               <Link
                 href="/carrinho"
@@ -354,13 +359,17 @@ export default function Navigation() {
               </Link>
             </div>
 
+            <a href={buildCalculatorUrl()} aria-label="Calcular preço online" className="xl:hidden ml-auto inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-xl bg-brand-yellow px-2.5 text-xs font-bold text-black hover:bg-brand-yellow/90 sm:px-4 sm:text-sm">
+              <Calculator className="h-4 w-4" /> Calcular
+            </a>
+
             {/* Mobile Menu Button */}
             <button
               type="button"
               className={[
-                "md:hidden",
+                "xl:hidden",
                 "flex items-center gap-2",
-                "h-11 px-3",
+                "h-11 px-2.5 sm:px-3",
                 "rounded-xl",
                 "bg-zinc-800 ring-1 ring-zinc-700",
                 "text-white",
@@ -379,12 +388,12 @@ export default function Navigation() {
               {isMenuOpen ? (
                 <>
                   <X className="h-7 w-7" />
-                  <span className="text-sm font-semibold">Fechar</span>
+                  <span className="hidden sm:inline text-sm font-semibold">Fechar</span>
                 </>
               ) : (
                 <>
                   <Menu className="h-7 w-7" />
-                  <span className="text-sm font-semibold">Menu</span>
+                  <span className="hidden sm:inline text-sm font-semibold">Menu</span>
                 </>
               )}
             </button>
@@ -392,7 +401,7 @@ export default function Navigation() {
 
           {/* Mobile Menu */}
           {isMenuOpen && (
-            <div className="md:hidden mt-4 pb-4 border-t border-white/10 pt-3">
+            <div className="xl:hidden mt-4 pb-4 border-t border-white/10 pt-3">
               <div className="flex flex-col space-y-2">
                 <Link
                   href="/"
