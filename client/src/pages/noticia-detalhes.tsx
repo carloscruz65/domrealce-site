@@ -3,6 +3,8 @@ import { useRoute, useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import Navigation from "@/components/navigation";
+import { buildCalculatorUrl } from "@/utils/calculatorAttribution";
+import { articleAppDestination } from "@shared/app-products";
 import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +14,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import {
   Calendar,
+  Calculator,
   Clock,
   ChevronLeft,
   ChevronRight,
@@ -693,21 +696,18 @@ export default function NoticiaDetalhes() {
             </div>
           )}
 
-          {/* CTA discreto */}
-          <div className="bg-gray-900 rounded-lg p-5 mb-4">
-            <h3 className="text-lg font-semibold mb-2">
-              Quer discutir um projeto semelhante?
-            </h3>
-            <p className="text-gray-300 mb-4">
-              Envie fotos, medidas aproximadas e prazos. Respondemos com proposta técnica e próximos passos.
-            </p>
-            <Button
-              className="bg-brand-yellow hover:bg-brand-yellow/90 text-black font-semibold"
-              onClick={() => setLocation("/contactos#formulario")}
-            >
-              Falar connosco
-            </Button>
-          </div>
+          {/* Da inspiração ao orçamento: a notícia encaminha para a APP mais relevante. */}
+          {(() => {
+            const destination = articleAppDestination(noticia.titulo, noticia.categoria || "");
+            return <div className="rounded-xl border border-brand-yellow/25 bg-gradient-to-br from-brand-yellow/10 to-gray-900 p-5 mb-4">
+              <h3 className="text-xl font-bold mb-2">Gostou deste trabalho? Comece o seu projeto.</h3>
+              <p className="text-gray-300 mb-4">{destination.review ? "Envie fotografias, medidas e os detalhes na APP. Analisamos o projeto antes de confirmar o orçamento." : "Escolha o produto e configure as medidas e quantidades na APP. Consulte o preço sem compromisso."}</p>
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a href={buildCalculatorUrl(undefined, destination.path)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-brand-yellow px-4 py-2 text-sm font-bold text-black hover:bg-brand-yellow/90"><Calculator className="h-4 w-4" /> {destination.label}</a>
+                <Button variant="outline" className="border-white/25 text-white" onClick={() => setLocation("/contactos#formulario")}>Falar connosco</Button>
+              </div>
+            </div>;
+          })()}
 
           {/* Contacto direto */}
           <div className="border border-gray-800 rounded-lg p-5 mb-4 flex flex-col sm:flex-row sm:items-center gap-3">

@@ -1,6 +1,7 @@
 import { useLocation } from "wouter";
 import { trackWhatsAppConversion } from "@/utils/trackWhatsApp";
 import Navigation from "@/components/navigation";
+import { buildCalculatorUrl } from "@/utils/calculatorAttribution";
 import Footer from "@/components/footer";
 import { useRef, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
@@ -203,8 +204,13 @@ export default function Contactos() {
                 possível.
               </p>
 
+              <div className="mb-5 rounded-xl border border-brand-yellow/30 bg-brand-yellow/10 p-4">
+                <h2 className="text-lg font-bold text-white">Procura um preço para impressão?</h2>
+                <p className="my-2 text-sm text-gray-300">Calcule etiquetas, vinil, lonas, PVC, canvas e papel de parede diretamente na APP. Se precisa de apoio, use os contactos abaixo.</p>
+                <a href={buildCalculatorUrl()} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-yellow px-4 py-2 font-bold text-black hover:bg-brand-yellow/90">Calcular preço online →</a>
+              </div>
               <div className="flex flex-col sm:flex-row gap-3">
-                <Button className="bg-brand-yellow text-black font-semibold hover:bg-brand-yellow/90">
+                <Button variant="outline" className="border-white/25 text-white" asChild>
                   <a href="#formulario">Formulário de contacto</a>
                 </Button>
                 <Button

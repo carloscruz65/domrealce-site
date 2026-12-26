@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Navigation from "@/components/navigation";
+import { buildCalculatorUrl } from "@/utils/calculatorAttribution";
 import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -108,6 +109,7 @@ export default function Noticias() {
             <p className="text-base md:text-lg text-muted-foreground max-w-none mx-auto md:whitespace-nowrap">
               Trabalhos reais com contexto técnico: maquete, produção, aplicação e resultado.
             </p>
+            <a href={buildCalculatorUrl()} className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand-yellow px-5 py-3 font-bold text-black hover:bg-brand-yellow/90">Começar o meu projeto na APP →</a>
           </div>
         </div>
       </section>

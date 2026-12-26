@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Navigation from "@/components/navigation";
+import { buildCalculatorUrl } from "@/utils/calculatorAttribution";
 import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -130,6 +131,7 @@ export default function PortfolioV2() {
               <p className="text-lg text-gray-300 leading-relaxed">
                 Projetos reais, do conceito à aplicação no terreno. Cada imagem representa estudo, produção e execução completa.
               </p>
+              <a href={buildCalculatorUrl()} className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand-yellow px-5 py-3 font-bold text-black hover:bg-brand-yellow/90">Começar o meu projeto na APP →</a>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
