@@ -24,13 +24,16 @@ export function AppStorefrontHero() {
           <span className="inline-flex items-center gap-2"><CheckCircle className="h-4 w-4 text-brand-yellow"/> Sem compromisso</span>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:gap-4" aria-label="Produtos personalizados disponíveis na APP">
-        <a href={buildCalculatorUrl(undefined,"/etiquetas")} className="group relative col-span-2 overflow-hidden rounded-2xl border border-white/15 bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-yellow">
-          <img src={productImage("etiquetas")} alt="Etiquetas personalizadas para produtos e embalagens" width={640} height={360} className="aspect-[2.4/1] w-full object-cover transition-transform group-hover:scale-[1.025]" fetchPriority="high" />
-          <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/90 to-transparent px-4 pb-3 pt-10 text-base font-bold text-white">Etiquetas à medida <ArrowRight className="h-5 w-5 text-brand-yellow"/></span>
-        </a>
-        {([{id:"vinil-impresso",label:"Vinil impresso",path:"/vinil-impresso"},{id:"papel-parede",label:"Papel de parede",path:"/papel-parede"}]).map(p=><a key={p.id} href={buildCalculatorUrl(undefined,p.path)} className="group relative overflow-hidden rounded-xl border border-white/15 bg-black"><img src={productImage(p.id)} alt={p.label} width={640} height={360} className="aspect-[1.7/1] w-full object-cover transition-transform group-hover:scale-[1.025]"/><span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/90 to-transparent px-3 pb-2 pt-8 text-sm font-bold text-white">{p.label}<ArrowRight className="h-4 w-4 text-brand-yellow"/></span></a>)}
-      </div>
+      <figure className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#151515] shadow-2xl shadow-black/30">
+        <img src={homeHero.image} alt="Interior do atelier de impressão e acabamento da DOMREALCE em Paredes" width={800} height={528} className="aspect-[3/2] w-full object-cover" fetchPriority="high" />
+        <figcaption className="border-t border-white/10 px-4 py-4 sm:px-5 sm:py-5">
+          <p className="mb-1 text-xs font-bold uppercase tracking-[0.12em] text-brand-yellow">O nosso atelier em Paredes</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="max-w-[360px] text-sm font-semibold text-white sm:text-base">Uma empresa real por trás de cada pedido. Do ficheiro à produção e ao acabamento.</p>
+            <Link href="/sobre" className="inline-flex items-center gap-1 text-sm font-bold text-brand-yellow hover:underline">Conhecer a DOMREALCE <ArrowRight className="h-4 w-4"/></Link>
+          </div>
+        </figcaption>
+      </figure>
     </div>
   </section>;
 }

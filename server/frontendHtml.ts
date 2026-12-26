@@ -67,7 +67,7 @@ export function frontendHtml(template: string, pathname: string) {
       <p class="text-base sm:text-lg text-gray-300 mb-5">${escapeHtml(homeHero.description)}</p>
       <a class="text-brand-yellow underline" href="https://calcular.domrealce.com/">Calcular preço online</a>
       <a class="text-brand-yellow underline ml-4" href="#produtos-online">Ver produtos</a></div>
-      <img src="${escapeHtml(homeHero.image)}" alt="Etiquetas personalizadas para produtos e embalagens" class="w-full aspect-[4/3] object-cover rounded-2xl" fetchpriority="high" />
+      <img src="${escapeHtml(homeHero.image)}" alt="Interior do atelier de impressão e acabamento da DOMREALCE em Paredes" class="w-full aspect-[4/3] object-cover rounded-2xl" fetchpriority="high" />
       </div></div></section>
       <section id="produtos-online" class="container mx-auto px-4 py-8" aria-label="Produtos online">
       <h2 class="text-3xl font-bold mb-4">O que pretende encomendar?</h2>

@@ -4,5 +4,5 @@ export const homeHero = {
   highlight: "à medida",
   ending: "com preço online",
   description: "Escolha etiquetas, vinil, lonas, PVC, canvas ou papel de parede. Configure as medidas, calcule o preço e encomende com produção própria em Paredes.",
-  image: "/images/produtos-app/etiquetas.webp",
+  image: "/public-objects/sobre/interior-domrealce.webp",
 } as const;
