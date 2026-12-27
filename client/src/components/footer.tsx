@@ -133,7 +133,7 @@ export default function Footer() {
                 href="/loja"
                 className="text-white/70 hover:text-brand-yellow transition-colors"
               >
-                Catálogos de decoração
+                Loja Online
               </Link>
               <Link
                 href="/servico-papel-parede"

@@ -293,15 +293,15 @@ export default function Navigation() {
                 Portfólio
               </Link>
 
-              <a
-                href="/#produtos-online"
+              <Link
+                href="/loja"
                 className={`${baseLinkClasses} ${
-                  location === "/loja" ? activeLinkClasses : ""
+                  location === "/loja" || location.startsWith("/loja/") ? activeLinkClasses : ""
                 }`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                Produtos
-              </a>
+                Loja
+              </Link>
 
               <Link
                 href="/noticias"
@@ -554,17 +554,17 @@ export default function Navigation() {
                   Portfólio
                 </Link>
 
-                <a
-                  href="/#produtos-online"
+                <Link
+                  href="/loja"
                   className={`transition-all duration-300 font-medium py-3 px-4 rounded-lg text-left ${
-                    location === "/loja"
+                    (location === "/loja" || location.startsWith("/loja/"))
                       ? "bg-white/5 text-brand-turquoise"
                       : "text-white/80 hover:bg-white/5 hover:text-white"
                   }`}
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  Produtos
-                </a>
+                  Loja
+                </Link>
 
                 <Link
                   href="/noticias"
