@@ -79,6 +79,7 @@ export function frontendHtml(template: string, pathname: string) {
         <a class="text-brand-yellow underline mr-4" href="/servico-autocolantes">Etiquetas e autocolantes</a>
         <a class="text-brand-yellow underline mr-4" href="/servico-papel-parede">Papel de parede personalizado</a>
         <a class="text-brand-yellow underline mr-4" href="/servico-telas-artisticas">Telas artísticas</a>
+        <a class="text-brand-yellow underline mr-4" href="/loja">Loja Online</a>
         <a class="text-brand-yellow underline mr-4" href="/loja/papel-parede">Loja de papel de parede</a>
         <a class="text-brand-yellow underline mr-4" href="/portfolio">Portefólio</a>
         <a class="text-brand-yellow underline mr-4" href="/noticias">Notícias</a>
