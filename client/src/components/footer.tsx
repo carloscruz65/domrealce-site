@@ -98,7 +98,7 @@ export default function Footer() {
               <Clock className="text-brand-yellow mr-3 mt-1 flex-shrink-0" size={18} />
               <div className="space-y-1">
                 <p>Segunda a Sexta: 9h00 – 18h00</p>
-                <p>Sábado: 9h00 – 13h00</p>
+                <p>Sábado: Encerrado</p>
                 <p>Domingo: Encerrado</p>
               </div>
             </div>
