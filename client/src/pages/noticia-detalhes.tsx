@@ -486,7 +486,7 @@ export default function NoticiaDetalhes() {
 
           {/* Hero / Galeria com legendas */}
           {mediaItems.length > 0 && (
-            <>
+            <div className={noticia.slug === "calculadora-orcamentos-online-domrealce" ? "hidden md:block" : "contents"}>
               {/* GRID: quando tipoGaleria === 'grid' e há mais de 1 item */}
               {/* @ts-ignore */}
               {noticia.tipoGaleria === "grid" && mediaItems.length > 1 ? (
@@ -594,7 +594,7 @@ export default function NoticiaDetalhes() {
                   )}
                 </div>
               )}
-            </>
+            </div>
           )}
 
           {/* Partilha (após hero) */}
